@@ -1,0 +1,131 @@
+-- فلوس لا نهائية (LocalScript داخل StarterPlayerScripts)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ==== GUI ====
+local mainGui = Instance.new("ScreenGui")
+mainGui.Name = "فلوس_لا_نهائية"
+mainGui.ResetOnSpawn = false
+mainGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 250, 0, 150)
+frame.Position = UDim2.new(0.5, -125, 0.3, 0)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BackgroundTransparency = 0.2
+frame.Parent = mainGui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Text = "فلوس لا نهائية"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.Parent = frame
+
+local startBtn = Instance.new("TextButton")
+startBtn.Size = UDim2.new(0, 100, 0, 40)
+startBtn.Position = UDim2.new(0, 20, 0, 50)
+startBtn.Text = "تشغيل"
+startBtn.Font = Enum.Font.GothamBold
+startBtn.TextSize = 18
+startBtn.Parent = frame
+
+local stopBtn = Instance.new("TextButton")
+stopBtn.Size = UDim2.new(0, 100, 0, 40)
+stopBtn.Position = UDim2.new(0, 130, 0, 50)
+stopBtn.Text = "إيقاف"
+stopBtn.Font = Enum.Font.GothamBold
+stopBtn.TextSize = 18
+stopBtn.Parent = frame
+
+-- زر إعطاء سجادة الطيران
+local carpetBtn = Instance.new("TextButton")
+carpetBtn.Size = UDim2.new(0, 210, 0, 30)
+carpetBtn.Position = UDim2.new(0, 20, 0, 100)
+carpetBtn.Text = "إعطاء سجادة الطيران"
+carpetBtn.Font = Enum.Font.GothamBold
+carpetBtn.TextSize = 16
+carpetBtn.Parent = frame
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -35, 0, 5)
+closeBtn.Text = "✖"
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 18
+closeBtn.Parent = frame
+
+-- أيقونة إيموجي 🪙 ترجع الواجهة
+local iconGui = Instance.new("ScreenGui")
+iconGui.Name = "فلوس_لا_نهائية_Icon"
+iconGui.ResetOnSpawn = false
+iconGui.Parent = playerGui
+iconGui.Enabled = false
+
+local iconBtn = Instance.new("TextButton")
+iconBtn.Size = UDim2.new(0, 50, 0, 50)
+iconBtn.Position = UDim2.new(0, 10, 1, -60)
+iconBtn.AnchorPoint = Vector2.new(0,1)
+iconBtn.Text = "🪙"
+iconBtn.Font = Enum.Font.GothamBold
+iconBtn.TextSize = 24
+iconBtn.Parent = iconGui
+
+-- ==== المنطق ====
+local running = false
+
+local function spinReward()
+    while running do
+        local args = { player }
+        ReplicatedStorage:WaitForChild("SpinEvents"):WaitForChild("QuintoPremio"):FireServer(unpack(args))
+        task.wait(0.05)
+    end
+end
+
+-- تشغيل
+startBtn.MouseButton1Click:Connect(function()
+    if not running then
+        running = true
+        task.spawn(spinReward)
+    end
+end)
+
+-- إيقاف
+stopBtn.MouseButton1Click:Connect(function()
+    running = false
+end)
+
+-- إعطاء سجادة الطيران مرة واحدة
+carpetBtn.MouseButton1Click:Connect(function()
+    local args = { player }
+    ReplicatedStorage:WaitForChild("SpinEvents"):WaitForChild("SextoPremio"):FireServer(unpack(args))
+end)
+
+-- إغلاق الواجهة
+closeBtn.MouseButton1Click:Connect(function()
+    mainGui.Enabled = false
+    iconGui.Enabled = true
+end)
+
+-- إرجاع الواجهة
+iconBtn.MouseButton1Click:Connect(function()
+    iconGui.Enabled = false
+    mainGui.Enabled = true
+end)
+
+-- ==== إضافة حقوق آمن أسفل الواجهة ====
+local rightsLabel = Instance.new("TextLabel")
+rightsLabel.Size = UDim2.new(1, 0, 0, 15)
+rightsLabel.Position = UDim2.new(0, 0, 1, -15)
+rightsLabel.Text = "حقوق آمن"
+rightsLabel.Font = Enum.Font.Gotham
+rightsLabel.TextSize = 12
+rightsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+rightsLabel.BackgroundTransparency = 1
+rightsLabel.Parent = frame
+
+print("واجهة فلوس لا نهائية جاهزة ✅ (تشتغل لأي لاعب وما تختفي بعد الموت)")
